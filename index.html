@@ -102,15 +102,29 @@
                         <input id="includeNotary" type="checkbox" checked class="w-5 h-5 text-blue-600 bg-gray-100 border-gray-300 rounded focus:ring-blue-500 focus:ring-2 cursor-pointer transition-colors duration-200">
                         <label for="includeNotary" class="ml-2 text-sm font-medium text-gray-700 cursor-pointer">Tính kèm Phí công chứng hợp đồng/Khai nhận di sản</label>
                     </div>
-                    <div>
-                        <label class="block text-gray-700 text-sm font-bold mb-2" for="serviceFee">
-                            Chi phí thuê Dịch vụ làm sổ / Cò đất (VNĐ)
-                        </label>
-                        <div class="relative">
-                            <input type="text" id="serviceFee" onkeyup="formatCurrency(this)" placeholder="Ví dụ: 3,000,000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors duration-200 text-base font-semibold text-gray-900">
-                            <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-500 font-medium">VNĐ</div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="poaFee">
+                                Phí lập HĐ Ủy quyền hồ sơ (VNĐ)
+                            </label>
+                            <div class="relative">
+                                <input type="text" id="poaFee" onkeyup="formatCurrency(this)" placeholder="Ví dụ: 500,000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors duration-200 text-base font-semibold text-gray-900">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-500 font-medium">VNĐ</div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Phí công chứng nếu nhờ người khác đi làm thay.</p>
                         </div>
-                        <p class="text-xs text-gray-500 mt-1">Để trống nếu bạn tự đi làm thủ tục tại cơ quan nhà nước.</p>
+                        
+                        <div>
+                            <label class="block text-gray-700 text-sm font-bold mb-2" for="serviceFee">
+                                Chi phí thuê Dịch vụ (VNĐ)
+                            </label>
+                            <div class="relative">
+                                <input type="text" id="serviceFee" onkeyup="formatCurrency(this)" placeholder="Ví dụ: 3,000,000" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition-colors duration-200 text-base font-semibold text-gray-900">
+                                <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none text-gray-500 font-medium">VNĐ</div>
+                            </div>
+                            <p class="text-xs text-gray-500 mt-1">Để trống nếu tự đi làm tại cơ quan nhà nước.</p>
+                        </div>
                     </div>
                 </div>
 
@@ -195,6 +209,15 @@
                             <span class="text-xs text-gray-500 block mt-0.5">Trả cho bên thứ 3 (không nộp cho nhà nước)</span>
                         </div>
                         <span id="serviceAmountDisplay" class="font-bold text-gray-900">0 VNĐ</span>
+                    </div>
+
+                    <!-- Phí ủy quyền -->
+                    <div id="poaResultRow" class="flex justify-between items-center pb-3 border-b border-gray-200 hidden">
+                        <div>
+                            <span class="block font-medium text-gray-700">Phí công chứng Ủy quyền</span>
+                            <span class="text-xs text-gray-500 block mt-0.5">Lập Giấy/Hợp đồng ủy quyền cho người làm thay</span>
+                        </div>
+                        <span id="poaAmountDisplay" class="font-bold text-gray-900">0 VNĐ</span>
                     </div>
 
                     <!-- Tổng cộng -->
@@ -320,6 +343,7 @@
             const houseArea = parseFloat(document.getElementById('houseArea').value) || 0;
             const housePrice = getRawValue(document.getElementById('housePrice').value);
             
+            const poaFee = getRawValue(document.getElementById('poaFee').value);
             const serviceFee = getRawValue(document.getElementById('serviceFee').value);
             const includeNotary = document.getElementById('includeNotary').checked;
 
@@ -346,6 +370,7 @@
             const taxRateNote = document.getElementById('taxRateNote');
             const notaryRow = document.getElementById('notaryResultRow');
             const serviceRow = document.getElementById('serviceResultRow');
+            const poaRow = document.getElementById('poaResultRow');
 
             // Ẩn note trạng thái miễn
             taxNote.classList.add('hidden');
@@ -394,7 +419,7 @@
                 }
             }
 
-            const total = taxAmount + feeAmount + appraisalAmount + otherAmount + notaryAmount + serviceFee;
+            const total = taxAmount + feeAmount + appraisalAmount + otherAmount + notaryAmount + serviceFee + poaFee;
 
             // Render số tiền
             document.getElementById('baseValueDisplay').innerText = formatMoneyShow(landValue);
@@ -414,6 +439,15 @@
             } else {
                 serviceRow.classList.add('hidden');
                 serviceRow.classList.remove('flex');
+            }
+
+            if (poaFee > 0) {
+                poaRow.classList.remove('hidden');
+                poaRow.classList.add('flex');
+                document.getElementById('poaAmountDisplay').innerText = formatMoneyShow(poaFee);
+            } else {
+                poaRow.classList.add('hidden');
+                poaRow.classList.remove('flex');
             }
             
             document.getElementById('totalAmount').innerText = formatMoneyShow(total);
