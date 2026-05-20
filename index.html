@@ -50,26 +50,42 @@
                         </div>
                     </div>
 
-                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200">
-                        <label class="block text-gray-700 text-sm font-bold mb-3">Giá trị theo Bảng giá Nhà nước (Tùy chọn nhập)</label>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4">
+                    <div class="bg-gray-50 p-4 rounded-lg border border-gray-200 shadow-sm">
+                        <label class="block text-gray-700 text-sm font-bold mb-4 border-b border-gray-200 pb-2">Giá trị theo Bảng giá Nhà nước (Tùy chọn nhập)</label>
+                        
+                        <!-- Đất thổ cư -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 bg-white p-3 rounded border border-gray-100">
                             <div>
-                                <label class="block text-gray-600 text-xs font-semibold mb-1">Diện tích đất thổ cư (m²)</label>
-                                <input type="number" id="landArea" placeholder="VD: 100" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-white">
+                                <label class="block text-gray-600 text-xs font-semibold mb-1 text-blue-600">Diện tích ĐẤT THỔ CƯ (m²)</label>
+                                <input type="number" id="residentialArea" placeholder="VD: 100" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
                             </div>
                             <div>
-                                <label class="block text-gray-600 text-xs font-semibold mb-1">Đơn giá đất NN (VNĐ/m²)</label>
-                                <input type="text" id="landPrice" onkeyup="formatCurrency(this)" placeholder="VD: 5,000,000" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-white">
+                                <label class="block text-gray-600 text-xs font-semibold mb-1">Đơn giá NN Đất thổ cư (VNĐ/m²)</label>
+                                <input type="text" id="residentialPrice" onkeyup="formatCurrency(this)" placeholder="VD: 5,000,000" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
                             </div>
                         </div>
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+
+                        <!-- Đất nông nghiệp -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-4 bg-white p-3 rounded border border-gray-100">
                             <div>
-                                <label class="block text-gray-600 text-xs font-semibold mb-1">Diện tích sàn nhà ở (m²)</label>
-                                <input type="number" id="houseArea" placeholder="VD: 250" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-white">
+                                <label class="block text-gray-600 text-xs font-semibold mb-1 text-green-600">Diện tích ĐẤT NÔNG NGHIỆP (m²)</label>
+                                <input type="number" id="agriculturalArea" placeholder="VD: 500" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 text-xs font-semibold mb-1">Đơn giá NN Đất NN (VNĐ/m²)</label>
+                                <input type="text" id="agriculturalPrice" onkeyup="formatCurrency(this)" placeholder="VD: 500,000" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
+                            </div>
+                        </div>
+
+                        <!-- Nhà ở -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 bg-white p-3 rounded border border-gray-100">
+                            <div>
+                                <label class="block text-gray-600 text-xs font-semibold mb-1 text-orange-600">Diện tích sàn NHÀ Ở (m²)</label>
+                                <input type="number" id="houseArea" placeholder="VD: 250" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
                             </div>
                             <div>
                                 <label class="block text-gray-600 text-xs font-semibold mb-1">Đơn giá xây dựng NN (VNĐ/m²)</label>
-                                <input type="text" id="housePrice" onkeyup="formatCurrency(this)" placeholder="VD: 3,000,000" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-white">
+                                <input type="text" id="housePrice" onkeyup="formatCurrency(this)" placeholder="VD: 3,000,000" class="w-full px-3 py-2 border border-gray-300 rounded focus:ring-1 focus:ring-blue-500 outline-none bg-gray-50">
                             </div>
                         </div>
                     </div>
@@ -143,36 +159,41 @@
                 
                 <div class="space-y-4">
                     <!-- Cơ sở tính thuế -->
-                    <div class="flex justify-between items-center pb-3 border-b border-gray-200 bg-blue-50 p-3 rounded-lg border border-blue-100">
-                        <div>
-                            <span class="block font-bold text-blue-800">Cơ sở tính thuế/phí áp dụng</span>
-                            <span class="text-xs text-blue-600 block mt-0.5">Giá trị cao nhất giữa Hợp đồng và Nhà nước</span>
+                    <div class="flex justify-between items-start sm:items-center pb-3 border-b border-gray-200 bg-blue-50 p-3.5 rounded-lg border border-blue-200 flex-col sm:flex-row gap-3">
+                        <div class="w-full flex-1">
+                            <span class="block font-bold text-blue-800">Cơ sở tính thuế/phí áp dụng (G)</span>
+                            <span class="text-xs text-blue-600 block mt-0.5 mb-2">Lấy giá trị cao nhất giữa Hợp đồng và Nhà nước</span>
+                            
+                            <!-- Bảng diễn giải diện tích tự động sinh ra bằng JS -->
+                            <div id="stateValueDetails" class="text-xs text-gray-700 bg-white p-3 rounded border border-blue-200 space-y-1.5 w-full hidden shadow-sm">
+                            </div>
                         </div>
-                        <span id="baseValueDisplay" class="font-bold text-blue-900">0 VNĐ</span>
+                        <span id="baseValueDisplay" class="font-bold text-blue-900 text-xl self-end sm:self-center whitespace-nowrap bg-blue-100 px-3 py-1.5 rounded-md">0 VNĐ</span>
                     </div>
 
                     <!-- Lệ phí trước bạ -->
                     <div class="flex justify-between items-center pb-3 border-b border-gray-200">
-                        <div>
+                        <div class="flex-1 pr-4">
                             <span class="block font-medium text-gray-700">Lệ phí trước bạ (0.5%)</span>
                             <span id="feeNote" class="text-xs text-green-600 font-bold hidden flex items-center mt-0.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg> Được miễn
                             </span>
-                            <span class="text-xs text-gray-500 block mt-0.5">Tối đa 500.000.000 VNĐ/tài sản</span>
+                            <span id="feeCalculationDetail" class="text-xs text-gray-500 block mt-1 bg-gray-100 p-1.5 rounded">Công thức: G x 0.5% (Tối đa 500tr)</span>
                         </div>
-                        <span id="feeAmount" class="font-bold text-gray-900">0 VNĐ</span>
+                        <span id="feeAmount" class="font-bold text-gray-900 whitespace-nowrap">0 VNĐ</span>
                     </div>
 
                     <!-- Thuế thu nhập cá nhân -->
                     <div class="flex justify-between items-center pb-3 border-b border-gray-200">
-                        <div>
+                        <div class="flex-1 pr-4">
                             <span class="block font-medium text-gray-700">Thuế Thu nhập cá nhân</span>
                             <span id="taxNote" class="text-xs text-green-600 font-bold hidden flex items-center mt-0.5">
                                 <svg xmlns="http://www.w3.org/2000/svg" class="h-3 w-3 mr-1" viewBox="0 0 20 20" fill="currentColor"><path fill-rule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clip-rule="evenodd" /></svg> Được miễn
                             </span>
-                            <span id="taxRateNote" class="text-xs text-gray-500 block mt-0.5">Áp dụng mức thuế 2% hoặc 10%</span>
+                            <span id="taxRateNote" class="text-xs text-gray-500 block mt-0.5 font-semibold text-indigo-600">Áp dụng mức thuế 2% hoặc 10%</span>
+                            <span id="taxCalculationDetail" class="text-xs text-gray-500 block mt-1 bg-gray-100 p-1.5 rounded hidden">Công thức: ...</span>
                         </div>
-                        <span id="taxAmount" class="font-bold text-gray-900">0 VNĐ</span>
+                        <span id="taxAmount" class="font-bold text-gray-900 whitespace-nowrap">0 VNĐ</span>
                     </div>
 
                     <!-- Phí công chứng -->
@@ -338,8 +359,12 @@
         function calculate() {
             const contractValue = getRawValue(document.getElementById('contractValue').value);
             
-            const landArea = parseFloat(document.getElementById('landArea').value) || 0;
-            const landPrice = getRawValue(document.getElementById('landPrice').value);
+            const resArea = parseFloat(document.getElementById('residentialArea').value) || 0;
+            const resPrice = getRawValue(document.getElementById('residentialPrice').value);
+            
+            const agriArea = parseFloat(document.getElementById('agriculturalArea').value) || 0;
+            const agriPrice = getRawValue(document.getElementById('agriculturalPrice').value);
+
             const houseArea = parseFloat(document.getElementById('houseArea').value) || 0;
             const housePrice = getRawValue(document.getElementById('housePrice').value);
             
@@ -348,15 +373,47 @@
             const includeNotary = document.getElementById('includeNotary').checked;
 
             // Cơ quan thuế sẽ lấy giá cao hơn giữa Hợp đồng và Bảng giá Nhà nước
-            const stateLandValue = landArea * landPrice;
+            const stateResValue = resArea * resPrice;
+            const stateAgriValue = agriArea * agriPrice;
             const stateHouseValue = houseArea * housePrice;
-            const totalStateValue = stateLandValue + stateHouseValue;
+            const totalStateValue = stateResValue + stateAgriValue + stateHouseValue;
             
             const landValue = Math.max(contractValue, totalStateValue);
 
             if (landValue <= 0 || isNaN(landValue)) {
-                alert("Vui lòng nhập Giá trị hợp đồng hoặc Diện tích & Đơn giá để tính toán!");
+                alert("Vui lòng nhập Giá trị hợp đồng hoặc thông tin Bảng giá Nhà nước để tính toán!");
                 return;
+            }
+
+            // Render diễn giải bảng giá Nhà nước vs Hợp đồng
+            const detailsDiv = document.getElementById('stateValueDetails');
+            if (totalStateValue > 0 || contractValue > 0) {
+                detailsDiv.classList.remove('hidden');
+                let htmlStr = `<div class="grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">`;
+                
+                // Dòng Hợp đồng
+                htmlStr += `<span class="font-semibold text-gray-800">- Tổng giá Hợp đồng:</span> <span class="text-right text-gray-900 font-bold">${formatMoneyShow(contractValue)}</span>`;
+                
+                // Dòng Tổng Nhà nước
+                htmlStr += `<span class="font-semibold text-gray-800 mt-1">- Tổng giá Nhà nước:</span> <span class="text-right text-gray-900 font-bold mt-1">${formatMoneyShow(totalStateValue)}</span>`;
+                
+                // Các dòng chi tiết con
+                if (stateResValue > 0) {
+                    htmlStr += `<span class="pl-4 text-gray-500 flex items-center">&bull; Đất thổ cư (${resArea}m² x ${formatMoneyShow(resPrice).replace(' VNĐ','')}):</span> <span class="text-right text-gray-600">${formatMoneyShow(stateResValue)}</span>`;
+                }
+                if (stateAgriValue > 0) {
+                    htmlStr += `<span class="pl-4 text-gray-500 flex items-center">&bull; Đất NN (${agriArea}m² x ${formatMoneyShow(agriPrice).replace(' VNĐ','')}):</span> <span class="text-right text-gray-600">${formatMoneyShow(stateAgriValue)}</span>`;
+                }
+                if (stateHouseValue > 0) {
+                    htmlStr += `<span class="pl-4 text-gray-500 flex items-center">&bull; Nhà ở (${houseArea}m² x ${formatMoneyShow(housePrice).replace(' VNĐ','')}):</span> <span class="text-right text-gray-600">${formatMoneyShow(stateHouseValue)}</span>`;
+                }
+                
+                // Dòng chốt kết quả G
+                let selectedType = (landValue === contractValue && contractValue > totalStateValue) ? "Hợp đồng" : "Nhà nước";
+                htmlStr += `</div><div class="mt-2 pt-2 border-t border-blue-100 font-semibold text-blue-700">=> Áp dụng khung giá <span class="uppercase text-red-600 font-bold">${selectedType}</span> để tính các khoản Thuế/Phí.</div>`;
+                detailsDiv.innerHTML = htmlStr;
+            } else {
+                detailsDiv.classList.add('hidden');
             }
 
             let taxAmount = 0;
@@ -368,6 +425,9 @@
             const taxNote = document.getElementById('taxNote');
             const feeNote = document.getElementById('feeNote');
             const taxRateNote = document.getElementById('taxRateNote');
+            const taxCalcDetail = document.getElementById('taxCalculationDetail');
+            const feeCalcDetail = document.getElementById('feeCalculationDetail');
+            
             const notaryRow = document.getElementById('notaryResultRow');
             const serviceRow = document.getElementById('serviceResultRow');
             const poaRow = document.getElementById('poaResultRow');
@@ -375,6 +435,8 @@
             // Ẩn note trạng thái miễn
             taxNote.classList.add('hidden');
             feeNote.classList.add('hidden');
+            taxCalcDetail.classList.add('hidden');
+            feeCalcDetail.classList.remove('hidden'); // Hiển thị mặc định nếu không miễn
 
             // Tính công chứng
             if (includeNotary) {
@@ -398,23 +460,36 @@
                 taxNote.classList.remove('hidden');
                 feeNote.classList.remove('hidden');
                 taxRateNote.innerText = "Được miễn theo quy định pháp luật";
+                taxCalcDetail.classList.add('hidden');
+                feeCalcDetail.classList.add('hidden');
             } else {
                 // Không nhân thân
                 // 1. Lệ phí trước bạ
                 feeAmount = landValue * LE_PHI_TRUOC_BA_RATE;
-                if (feeAmount > MAX_LE_PHI_TRUOC_BA) feeAmount = MAX_LE_PHI_TRUOC_BA;
+                let isMaxFee = false;
+                if (feeAmount > MAX_LE_PHI_TRUOC_BA) {
+                    feeAmount = MAX_LE_PHI_TRUOC_BA;
+                    isMaxFee = true;
+                }
+                
+                // Hiển thị công thức Trước bạ
+                feeCalcDetail.innerHTML = `Chi tiết: ${formatMoneyShow(landValue)} x 0.5% ${isMaxFee ? '(Đã áp dụng mức trần 500tr)' : ''}`;
 
                 // 2. Thuế TNCN
+                taxCalcDetail.classList.remove('hidden');
                 if (currentTransactionType === 'mua_ban') {
                     taxAmount = landValue * THUE_TNCN_CHUYEN_NHUONG;
-                    taxRateNote.innerText = "2% tính trên toàn bộ giá trị chuyển nhượng";
+                    taxRateNote.innerText = "2% tính trên Cơ sở tính thuế (G)";
+                    taxCalcDetail.innerHTML = `Chi tiết: ${formatMoneyShow(landValue)} x 2%`;
                 } else if (currentTransactionType === 'cho_tang' || currentTransactionType === 'thua_ke') {
                     if (landValue > GIOI_HAN_MIEN_THUE_CHO_TANG_THUA_KE) {
                         taxAmount = (landValue - GIOI_HAN_MIEN_THUE_CHO_TANG_THUA_KE) * THUE_TNCN_CHO_TANG_THUA_KE;
                         taxRateNote.innerText = "10% tính trên phần giá trị vượt 10.000.000đ";
+                        taxCalcDetail.innerHTML = `Chi tiết: (${formatMoneyShow(landValue)} - 10,000,000) x 10%`;
                     } else {
                         taxAmount = 0;
                         taxRateNote.innerText = "Miễn phí (do giá trị nhỏ hơn 10.000.000đ)";
+                        taxCalcDetail.innerHTML = `Chi tiết: Giá trị <= 10tr nên không phải đóng.`;
                     }
                 }
             }
